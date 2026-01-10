@@ -1,0 +1,23 @@
+# Copyright (c) 2025 Salvo Giangreco
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# Inherit from unica/configs/qssi.sh
+eval "$(grep "SOURCE_" "$SRC_DIR/unica/configs/qssi.sh" | sed 's/SOURCE\_/TARGET\_/g')"
+
+# Device configuration file for Galaxy S22 (Qualcomm) (r0q)
+TARGET_NAME="Galaxy S22 (Qualcomm)"
+TARGET_CODENAME="r0q"
+
+# Partitions
+TARGET_BOOT_PARTITION_SIZE=100663296
+TARGET_DTBO_PARTITION_SIZE=8388608
+TARGET_VENDOR_BOOT_PARTITION_SIZE=100663296
+
+# Dynamic Partitions
+TARGET_USE_DYNAMIC_PARTITIONS=true
+TARGET_SUPER_PARTITION_SIZE=12058624000
+TARGET_QTI_DYNAMIC_PARTITIONS_SIZE=12054429696
+
+# OS
+TARGET_OS_SINGLE_SYSTEM_IMAGE="qssi"
+TARGET_OS_BUILD_SYSTEM_EXT_PARTITION=true
