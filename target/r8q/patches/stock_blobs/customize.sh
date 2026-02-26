@@ -88,3 +88,14 @@ LOG_STEP_OUT
 LOG_STEP_IN "- Adding a73xqxx wpa_supplicant"
 ADD_TO_WORK_DIR "a73xqxx" "vendor" "bin/hw/wpa_supplicant" 0 2000 755 "u:object_r:hal_wifi_supplicant_default_exec:s0"
 LOG_STEP_OUT
+
+LOG_STEP_IN "- Adding RIL blobs from A73"
+DELETE_FROM_WORK_DIR "vendor" "lib64/libSemDataProps.so"
+DELETE_FROM_WORK_DIR "vendor" "lib64/libSemTelephonyProps.so"
+
+ADD_TO_WORK_DIR "a73xqxx" "vendor" "lib64/libVendorSemDataProps.so" 0 0 644 "u:object_r:vendor_file:s0"
+ADD_TO_WORK_DIR "a73xqxx" "vendor" "lib64/libVendorSemTelephonyProps.so" 0 0 644 "u:object_r:vendor_file:s0"
+ADD_TO_WORK_DIR "a73xqxx" "vendor" "lib64/libril_sem.so" 0 0 644 "u:object_r:vendor_file:s0"
+ADD_TO_WORK_DIR "a73xqxx" "vendor" "lib64/libsec-ril.so" 0 0 644 "u:object_r:vendor_file:s0"
+ADD_TO_WORK_DIR "a73xqxx" "vendor" "lib64/libsecril-client.so" 0 0 644 "u:object_r:vendor_file:s0"
+LOG_STEP_OUT
