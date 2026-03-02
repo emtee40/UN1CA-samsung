@@ -27,24 +27,6 @@ EVAL "sed -i \"/keydata/d\" \"$WORK_DIR/vendor/etc/fstab.qcom\""
 EVAL "sed -i \"/keyrefuge/d\" \"$WORK_DIR/vendor/etc/fstab.qcom\""
 LOG_STEP_OUT
 
-echo "Fix NFC for G781B"
-if ! grep -q "G781B" "$WORK_DIR/vendor/etc/init/init.nfc.samsung.rc"; then
-    {
-        echo ""
-        echo "on property:ro.boot.em.model=SM-G781B"
-        echo "    setprop ro.boot.product.hardware.sku \"s3fwrn5\""
-        echo "    setprop ro.vendor.nfc.feature.chipname \"SLSI\""
-        echo ""
-        echo "on property:ro.boot.em.model=SM-G7810"
-        echo "    setprop ro.boot.product.hardware.sku \"s3fwrn5\""
-        echo "    setprop ro.vendor.nfc.feature.chipname \"SLSI\""
-        echo ""
-        echo "on property:ro.boot.em.model=SM-G781N"
-        echo "    setprop ro.boot.product.hardware.sku \"s3fwrn5\""
-        echo "    setprop ro.vendor.nfc.feature.chipname \"SLSI\""
-    } >> "$WORK_DIR/vendor/etc/init/init.nfc.samsung.rc"
-fi
-
 LOG_STEP_IN "- Removing configstore-1.1 service"
 DELETE_FROM_WORK_DIR "vendor" "bin/hw/android.hardware.configstore@1.1-service"
 DELETE_FROM_WORK_DIR "vendor" "etc/init/android.hardware.configstore@1.1-service.rc"
