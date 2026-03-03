@@ -22,12 +22,10 @@ sed -i "s/a73xq/r8q/g" "$WORK_DIR/vendor/etc/midas/midas_config.json"
 sed -i "s/ro.product.device/ro.product.vendor.device/g" "$WORK_DIR/vendor/etc/midas/midas_config.json"
 LOG_STEP_OUT
 
-echo "Fix MIDAS model detection"
-sed -i "s/ro.product.device/ro.product.vendor.device/g" "$WORK_DIR/vendor/etc/midas/midas_config.json"
-
-echo "Remove DualDAR mount points"
+LOG_STEP_IN "- Removing DualDAR mount points"
 sed -i "/keydata/d" "$WORK_DIR/vendor/etc/fstab.qcom"
 sed -i "/keyrefuge/d" "$WORK_DIR/vendor/etc/fstab.qcom"
+LOG_STEP_OUT
 
 echo "Fix NFC for G781B"
 if ! grep -q "G781B" "$WORK_DIR/vendor/etc/init/init.nfc.samsung.rc"; then

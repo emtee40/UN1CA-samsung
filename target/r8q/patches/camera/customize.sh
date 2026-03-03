@@ -59,7 +59,7 @@ do
     DELETE_FROM_WORK_DIR "system" "$blob"
 done
 
-echo "Add stock camera libs"
+LOG_STEP_IN "- Adding stock camera libs"
 BLOBS_LIST="
 system/etc/public.libraries-arcsoft.txt
 system/lib64/libAiSolution_wrapper_v1.camera.samsung.so
@@ -96,9 +96,13 @@ for blob in $BLOBS_LIST
 do
     ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "$blob" 0 0 644 "u:object_r:system_lib_file:s0"
 done
+LOG_STEP_OUT
+
+LOG_STEP_IN "- Fixing Image Translation"
 {
     echo "libLttEngine.camera.samsung.so"
 } >> "$WORK_DIR/system/system/etc/public.libraries-camera.samsung.txt"
+LOG_STEP_OUT
 
 LOG_STEP_IN "- Fixing Studio Video Editor"
 ADD_TO_WORK_DIR "a36xqnaxx" "system" "system/lib64/libMyFilter.camera.samsung.so" 0 0 644 "u:object_r:system_file:s0"
