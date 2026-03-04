@@ -60,6 +60,7 @@ done
 LOG_STEP_IN "- Adding stock camera libs"
 BLOBS_LIST="
 system/etc/public.libraries-arcsoft.txt
+system/etc/public.libraries-camera.samsung.txt
 system/lib64/libAiSolution_wrapper_v1.camera.samsung.so
 system/lib64/libBright_core.camera.samsung.so
 system/lib64/libFacePreProcessing.camera.samsung.so
