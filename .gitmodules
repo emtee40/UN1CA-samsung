@@ -22,3 +22,15 @@
 	path = external/signapk
 	url = https://github.com/UN1CA/external_signapk.git
 	ignore = dirty
+[submodule "target/o1s/patches/variants"]
+	path = target/o1s/patches/variants
+	url = https://github.com/xfwdrev/unica_target_xxs_patches_variants.git
+	branch = o1s
+[submodule "target/t2s/patches/variants"]
+	path = target/t2s/patches/variants
+	url = https://github.com/xfwdrev/unica_target_xxs_patches_variants.git
+	branch = t2s
+[submodule "target/p3s/patches/variants"]
+	path = target/p3s/patches/variants
+	url = https://github.com/xfwdrev/unica_target_xxs_patches_variants.git
+	branch = p3s
