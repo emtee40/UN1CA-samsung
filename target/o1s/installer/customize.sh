@@ -1,3 +1,4 @@
+# Global Variant
 LOG "- Downloading BL_G991BXXSJHZC2_G991BXXSJHZC2_MQB107294787_REV01_user_low_ship_MULTI_CERT.tar.md5"
 DOWNLOAD_FILE \
     "https://github.com/UN1CA/proprietary_vendor_samsung_exynos2100/releases/download/G991BXXSJHZC2_XEO_OXM/BL_G991BXXSJHZC2_G991BXXSJHZC2_MQB107294787_REV01_user_low_ship_MULTI_CERT.tar.md5" \
@@ -6,6 +7,16 @@ LOG "- Downloading CP_G991BXXSJHZA6_CP32677249_MQB105755308_REV01_user_low_ship_
 DOWNLOAD_FILE \
     "https://github.com/UN1CA/proprietary_vendor_samsung_exynos2100/releases/download/G991BXXSJHZC2_XEO_OXM/CP_G991BXXSJHZA6_CP32677249_MQB105755308_REV01_user_low_ship_MULTI_CERT.tar.md5" \
     "$TMP_DIR/CP_G991BXXSJHZA6_CP32677249_MQB105755308_REV01_user_low_ship_MULTI_CERT.tar.md5" || return 1
+
+# Korean Variant
+LOG "- Downloading BL_G991NKSSCHZA9_G991NKSSCHZA9_MQB107174732_REV01_user_low_ship_MULTI_CERT.tar.md5"
+DOWNLOAD_FILE \
+    "https://github.com/UN1CA/proprietary_vendor_samsung_exynos2100/releases/download/G991NKSSCHZA9_KOO_OKR/BL_G991NKSSCHZA9_G991NKSSCHZA9_MQB107174732_REV01_user_low_ship_MULTI_CERT.tar.md5" \
+    "$TMP_DIR/BL_G991NKSSCHZA9_G991NKSSCHZA9_MQB107174732_REV01_user_low_ship_MULTI_CERT.tar.md5" || return 1
+LOG "- Downloading CP_G991NKOSCHZA5_CP32602490_MQB105445708_REV01_user_low_ship_MULTI_CERT.tar.md5"
+DOWNLOAD_FILE \
+    "https://github.com/UN1CA/proprietary_vendor_samsung_exynos2100/releases/download/G991NKSSCHZA9_KOO_OKR/CP_G991NKOSCHZA5_CP32602490_MQB105445708_REV01_user_low_ship_MULTI_CERT.tar.md5" \
+    "$TMP_DIR/CP_G991NKOSCHZA5_CP32602490_MQB105445708_REV01_user_low_ship_MULTI_CERT.tar.md5" || return 1
 
 while IFS= read -r f; do
     FILE_NAME="$(basename "$f")"
@@ -32,23 +43,32 @@ while IFS= read -r f; do
         return 1
     fi
 
-    FILE_NAME="$(basename "$f")"
-    LOG "- Extracting $FILE_NAME"
+    MODEL="$(echo "$FILE_NAME" | cut -c4-8 | sed 's/^/SM-/')"
 
-    EVAL "cd \"$TMP_DIR\"; tar -xf \"$f\"" || return 1
+    LOG "- Extracting $FILE_NAME"
+    
+    if [[ ! -d "$TMP_DIR/fw/$MODEL" ]]; then
+        EVAL "mkdir -p \"$TMP_DIR/fw/$MODEL\""
+    fi
+
+    EVAL "cd \"$TMP_DIR/fw/$MODEL\"; tar -xf \"$f\"" || return 1
     EVAL "rm \"$f\"" || return 1
 done < <(find "$TMP_DIR" -type f -name "*.md5")
 
 while IFS= read -r f; do
-    LOG "- Decompressing $(basename "$f")"
+    LOG "- Decompressing ${f#"$TMP_DIR"/}"
     EVAL "lz4 -d --rm \"$f\" \"${f%.lz4}\"" || return 1
 done < <(find "$TMP_DIR" -type f -name "*.lz4")
 
-LOG "- Deleting modem_debug.bin"
-EVAL "rm -f \"$TMP_DIR/modem_debug.bin\"" || return 1
+while IFS= read -r f; do
+    LOG "- Deleting ${f#"$TMP_DIR"/}"
+    EVAL "rm -f \"$f\"" || return 1
+done < <(find "$TMP_DIR" -type f -name "modem_debug.bin")
 
-LOG "- Patching vbmeta.img"
-# https://android.googlesource.com/platform/system/core/+/refs/tags/android-15.0.0_r1/fastboot/fastboot.cpp#1129
-EVAL "printf \"\x03\" | dd of=\"$TMP_DIR/vbmeta.img\" bs=1 seek=123 count=1 conv=notrunc" || return 1
+while IFS= read -r f; do
+    LOG "- Patching ${f#"$TMP_DIR"/}"
+    # https://android.googlesource.com/platform/system/core/+/refs/tags/android-15.0.0_r1/fastboot/fastboot.cpp#1129
+    EVAL "printf \"\x03\" | dd of=\"$f\" bs=1 seek=123 count=1 conv=notrunc" || return 1
+done < <(find "$TMP_DIR" -type f -name "vbmeta.img")
 
-unset FILE_NAME LENGTH STORED_HASH CALCULATED_HASH
+unset MODEL FILE_NAME LENGTH STORED_HASH CALCULATED_HASH
