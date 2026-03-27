@@ -277,6 +277,7 @@ fi
 if [ -f "$SRC_DIR/target/$TARGET_CODENAME/installer/customize.sh" ]; then
     LOG_STEP_IN "- Running target custom install script"
     (
+    # shellcheck disable=SC1090
     . "$SRC_DIR/target/$TARGET_CODENAME/installer/customize.sh"
     ) || exit 1
     LOG_STEP_OUT
