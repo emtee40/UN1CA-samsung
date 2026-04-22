@@ -61,3 +61,22 @@ fi
 
 LOG "- Fixing MIDAS model detection"
 EVAL "sed -i \"s/$TARGET_CODENAME/r0s/g\" \"$WORK_DIR/vendor/etc/midas/midas_config.json\""
+
+# Enable RAW Support
+# Before: [cbz param_1, LAB_0015XXXX]
+# After: [nop]
+if xxd -p -c 0 "$WORK_DIR/vendor/lib/libexynoscamera3.so" | grep -q "e8b13a49"; then
+    HEX_PATCH "$WORK_DIR/vendor/lib/libexynoscamera3.so" "e8b13a49" "00bf3a49"
+elif xxd -p -c 0 "$WORK_DIR/vendor/lib/libexynoscamera3.so" | grep -q "f0b12649"; then
+    HEX_PATCH "$WORK_DIR/vendor/lib/libexynoscamera3.so" "f0b12649" "00bf2649"
+fi
+
+# Before: [tbz w8, #0x0, LAB_002XXXXX]
+# After: [nop]
+if xxd -p -c 0 "$WORK_DIR/vendor/lib64/libexynoscamera3.so" | grep -q "88020036a10d0090"; then
+    HEX_PATCH "$WORK_DIR/vendor/lib64/libexynoscamera3.so" "88020036a10d0090" "1f2003d5a10d0090"
+elif xxd -p -c 0 "$WORK_DIR/vendor/lib64/libexynoscamera3.so" | grep -q "88020036c10d00b0"; then
+    HEX_PATCH "$WORK_DIR/vendor/lib64/libexynoscamera3.so" "88020036c10d00b0" "1f2003d5c10d00b0"
+elif xxd -p -c 0 "$WORK_DIR/vendor/lib64/libexynoscamera3.so" | grep -q "88020036610d00f0"; then
+    HEX_PATCH "$WORK_DIR/vendor/lib64/libexynoscamera3.so" "88020036610d00f0" "1f2003d5610d00f0"
+fi
